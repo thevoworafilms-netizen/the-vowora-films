@@ -1,0 +1,245 @@
+---
+import Site from "../layouts/Site.astro";
+import KleapForm from "../components/KleapForm";
+---
+<Site title="The Vowora Films | The Art of Your Forever" description="Explore the wedding film collection and inquire with The Vowora Films, an American luxury wedding film studio.">
+<section id="home" class="hero">
+  <div class="hero-frame" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">American luxury wedding cinema</p>
+      <h1 class="hero-title gold"><span>The Art of</span><span>Your Forever</span></h1>
+      <div class="hero-rule" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="m10 2 3 5 5 3-5 3-3 5-3-5-5-3 5-3Z"/></svg></div>
+      <p class="hero-tagline">Every Love Story Deserves a Cinematic Beginning.</p>
+      <a class="button" href="#films" data-open>Explore Our Weddings <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="book-stage">
+      <a class="cover" href="#films" data-open aria-label="Open The Vowora Films Wedding Collection">
+        <span class="cover-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="cover-brand gold">The Vowora</span><span class="cover-films gold">FILMS</span><span class="cover-title gold">THE WEDDING<br>COLLECTION</span>
+      </a>
+      <a class="book-hint" href="#films" data-open>Open the collection</a>
+    </div>
+  </div>
+</section>
+<section id="films" class="collection">
+  <div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Volume I · The Film Archive</p><h2 class="gold">The Wedding Collection</h2><p>Ten wedding styles. One hundred spaces for stories worth keeping.</p></div>
+    <div class="toolbar">
+      <div class="search-line"><label for="film-search"><span>Search the collection</span><input id="film-search" type="search" placeholder="Search by title or wedding style"></label><span id="film-count" aria-live="polite">100 projects</span></div>
+      <div class="filters" aria-label="Wedding styles">
+        <button class="filter" type="button" data-filter="" aria-pressed="true">All Weddings</button>
+        {[`Classic Church Weddings`,`Luxury Ballroom Weddings`,`Garden Weddings`,`Beach Weddings`,`Destination Weddings`,`Vintage Weddings`,`Modern Luxury Weddings`,`Romantic Cinematic Weddings`,`Traditional American Weddings`,`Intimate Weddings`].map((name) => (
+          <button class="filter" type="button" data-filter={name} aria-pressed="false">{name}</button>
+        ))}
+      </div>
+    </div>
+    <div class="spread" id="spread" aria-label="Wedding collection pages">
+      {[{name:`Classic Church Weddings`, title:`Classic Church Wedding`},{name:`Luxury Ballroom Weddings`,title:`Luxury Ballroom Wedding`},{name:`Garden Weddings`,title:`Garden Wedding`},{name:`Beach Weddings`,title:`Beach Wedding`},{name:`Destination Weddings`,title:`Destination Wedding`},{name:`Vintage Weddings`,title:`Vintage Wedding`},{name:`Modern Luxury Weddings`,title:`Modern Luxury Wedding`},{name:`Romantic Cinematic Weddings`,title:`Romantic Cinematic Wedding`},{name:`Traditional American Weddings`,title:`Traditional American Wedding`},{name:`Intimate Weddings`,title:`Intimate Wedding`}].flatMap((item, style) => Array.from({length:10}, (_, position) => ({...item, position, number:position*10+style+1}))).sort((a,b)=>a.number-b.number).map((item) => (
+        <article class="card film-card" data-project={item.number} data-style={item.name} hidden={item.number>2}>
+          <div class="film-type">{item.name} · No. {String(item.number).padStart(3,`0`)}</div>
+          <h3>{item.title} {String(item.position+1).padStart(2,`0`)}</h3>
+          <div class="screen">
+            <div class="empty-video">Awaiting wedding footage</div>
+            <video class="before-video" preload="metadata" playsinline aria-label="Original footage" hidden></video>
+            <video class="after-video" preload="metadata" playsinline aria-label="Cinematic edited video" hidden></video>
+            <span class="screen-line" aria-hidden="true"></span>
+            <span class="screen-label">Original Footage – BEFORE</span><span class="screen-label after-label">Cinematic Edited Video – AFTER</span>
+            <button class="button outline screen-play" type="button" data-play hidden>Play Video</button>
+            <input class="screen-range" type="range" min="0" max="100" value="50" aria-label="Adjust full-screen before and after comparison" hidden>
+            <button class="button outline exit-screen" type="button" data-full hidden>Exit Full Screen</button>
+          </div>
+          <label class="compare">Before / After <input type="range" min="0" max="100" value="50" aria-label="Adjust before and after comparison"></label>
+          <div class="film-actions"><button class="button" type="button" data-play>Play Video</button><button class="button outline" type="button" data-full>Full Screen</button></div>
+          <details class="film-upload"><summary>Load project footage</summary>
+            <div class="upload-fields"><label>Before clip<input type="file" accept="video/*" data-clip="before"></label><label>After clip<input type="file" accept="video/*" data-clip="after"></label></div>
+            <p>Clips stay in this browser. Load both to compare them.</p>
+          </details>
+          <p class="film-status" role="status"></p>
+        </article>
+      ))}
+    </div>
+    <p class="empty-result" id="empty-films" hidden>No projects match your search. Try another title or choose All Weddings.</p>
+    <div class="pager" aria-label="Collection pagination"><button class="button outline" type="button" id="prev-page" disabled>Previous</button><span id="page-count" aria-live="polite">Spread 1 of 50</span><button class="button outline" type="button" id="next-page">Next Page</button></div>
+  </div>
+</section>
+<section id="style" class="style-section"><div class="wrap">
+  <div class="section-heading"><p class="eyebrow">Our Style</p><h2 class="gold">A Film That Feels Like You</h2></div>
+  <div class="style-grid">
+    <article class="card style-note"><span>01 · The Moment</span><h3>Unscripted emotion</h3><p>A breath before the vows, a glance across the aisle, and the laughter between toasts.</p></article>
+    <article class="card style-note"><span>02 · The Look</span><h3>Intentional color</h3><p>A cinematic grade that honors the light, the setting, and the colors you chose for the day.</p></article>
+    <article class="card style-note"><span>03 · The Story</span><h3>Room to breathe</h3><p>An edit that lets quiet moments linger and gives the celebration its full energy.</p></article>
+  </div>
+</div></section>
+<section id="about" class="about-section"><div class="wrap">
+  <div class="section-heading"><p class="eyebrow">About Us</p><h2 class="gold">The Vowora Films</h2></div>
+  <div class="about-copy">
+    <p>At <strong>The Vowora Films</strong>, we believe every wedding tells a beautiful love story, and every special moment deserves to be remembered forever.</p>
+    <p>I am a passionate wedding video editor specializing in creating cinematic, romantic, and emotional wedding films. My goal is to transform your wedding footage into a beautiful film that captures the love, emotions, and unforgettable moments of your special day.</p>
+    <h3>My Editing Style</h3>
+    <p>I create wedding films in different styles, including cinematic, romantic, emotional, elegant, and storytelling edits. You can choose any editing style you love from the videos showcased on my website, or share your own ideas. I’ll edit your wedding film according to your personal taste and vision.</p>
+    <h3>My Pricing</h3>
+    <p>Our wedding video editing service starts at just <strong>$54 per wedding video</strong>.</p>
+    <h3>4K Ultra HD Quality</h3>
+    <p>Every wedding video is delivered in stunning <strong>4K Ultra HD quality</strong>, ensuring beautiful details, clarity, and a premium cinematic experience.</p>
+    <p class="about-signoff">Your memories deserve more than just a video. They deserve a beautiful story.</p>
+    <p class="about-signoff"><strong>The Vowora Films – Your Love Story, Beautifully Told.</strong></p>
+  </div>
+</div></section>
+<section id="contact" class="contact-section"><div class="wrap contact-grid">
+  <div class="contact-copy">
+    <p class="eyebrow">Contact & Booking</p>
+    <h2 class="gold">Let’s Create Your Forever</h2>
+    <p class="contact-script">Your Story. Our Cinematic Art.</p>
+    <p>Tell us where you’re celebrating, what you’re planning, and what you want to remember most.</p>
+    <p>Instagram: <a href="https://www.instagram.com/thevowora.films/">@thevowora.films</a></p>
+    <p>Phone: <a href="tel:+917780789946">7780789946</a> · <a href="tel:+917993882428">7993882428</a></p>
+    <p>Chat with us on Instagram for booking and project inquiries.</p>
+    <a class="button outline" href="https://ig.me/m/thevowora.films">Book via Instagram DM</a>
+  </div>
+  <div class="card inquiry">
+    <KleapForm client:load formId="wedding-inquiry" title="Wedding Inquiry" submitText="Send Wedding Inquiry" successMessage="Your wedding inquiry was sent. Thank you for getting in touch." fields={[
+      {name:'name',label:'Your Name',type:'text',required:true,placeholder:'Full name'},
+      {name:'email',label:'Your Email',type:'email',required:true,placeholder:'Your email address'},
+      {name:'phone',label:'Phone Number',type:'tel',placeholder:'Your phone number'},
+      {name:'wedding_date',label:'Wedding Date',type:'date'},
+      {name:'location',label:'Wedding Location',type:'text',placeholder:'Venue, city, or destination'},
+      {name:'message',label:'Tell Us About Your Wedding',type:'textarea',required:true,placeholder:'Share your plans and what you’d love your film to capture.'},
+      {name:'source',label:'Source',type:'hidden',param:'utm'}
+    ]} />
+  </div>
+</div></section>
+</Site>
+<script>
+import { getKleapDb } from '@/lib/kleap-db';
+const one=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>[...root.querySelectorAll(s)];
+const cards=all('[data-project]'), filters=all('[data-filter]'), search=one('#film-search'), spread=one('#spread'), previous=one('#prev-page'), next=one('#next-page');
+let page=0, style='', activeScreen=null;
+const videos=card=>all('video[src]',card);
+function turn(direction=-10){
+  spread.style.setProperty('--direction',direction+'deg');
+  delete spread.dataset.turn;
+  void spread.offsetWidth;
+  spread.dataset.turn='';
+}
+function render(direction){
+  const query=search.value.trim().toLowerCase();
+  const found=cards.filter(card=>(!style||card.dataset.style===style)&&`${one('h3',card).textContent} ${card.dataset.style} ${card.dataset.project}`.toLowerCase().includes(query));
+  const pages=Math.ceil(found.length/2);
+  page=Math.max(0,Math.min(page,pages-1));
+  const visible=found.slice(page*2,page*2+2);
+  cards.forEach(card=>{const hide=!visible.includes(card);if(hide&&!card.hidden)videos(card).forEach(v=>v.pause());card.hidden=hide;});
+  one('#film-count').textContent=`${found.length} ${found.length===1?'project':'projects'}`;
+  one('#page-count').textContent=pages?`Spread ${page+1} of ${pages}`:'No spreads';
+  one('#empty-films').hidden=!!pages;
+  spread.hidden=!pages;
+  previous.disabled=page===0;
+  next.disabled=page+1>=pages;
+  if(pages)turn(direction);
+}
+search.addEventListener('input',()=>{page=0;render();});
+filters.forEach(button=>button.addEventListener('click',()=>{
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  style=button.dataset.filter;page=0;render();
+}));
+function paginate(delta){
+  page+=delta;render(delta*10);
+  if(spread.getBoundingClientRect().top<0)spread.scrollIntoView({block:'start',behavior:'instant'});
+}
+previous.addEventListener('click',()=>paginate(-1));
+next.addEventListener('click',()=>paginate(1));
+let opened=false;
+function openBook(){
+  if(opened)return;
+  opened=true;
+  const cover=one('.cover');cover.dataset.opening='';
+  setTimeout(()=>delete cover.dataset.opening,650);
+  turn(-18);
+}
+all('[data-open]').forEach(link=>link.addEventListener('click',openBook));
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){openBook();observer.disconnect();}},{threshold:.12});
+  observer.observe(spread);
+}
+all('.phone-nav a').forEach(link=>link.addEventListener('click',()=>{one('.phone-nav').open=false;}));
+function attach(card,side,source){
+  const video=one(`.${side}-video`,card);
+  videos(card).forEach(v=>v.pause());
+  if(video.src.startsWith('blob:'))URL.revokeObjectURL(video.src);
+  video.src=source;
+  video.hidden=false;
+  one('.empty-video',card).hidden=true;
+  one('.after-video',card).style.clipPath=videos(card).length===2?'':'none';
+  if(videos(card).length===2)one('.after-video',card).muted=true;
+  else video.muted=false;
+}
+async function loadPublishedFilms(){
+  const db=getKleapDb();
+  if(!db)return;
+  const {data,error}=await db.from('wedding_projects').select('id,title,style,before_url,after_url').order('id');
+  if(error||!data?.length)return;
+  for(const row of data){
+    const card=cards.find(item=>item.dataset.project===String(row.id));
+    if(!card)continue;
+    card.dataset.style=row.style;
+    one('h3',card).textContent=row.title;
+    one('.film-type',card).textContent=`${row.style} · No. ${String(row.id).padStart(3,'0')}`;
+    for(const [side,url] of [['before',row.before_url],['after',row.after_url]]){
+      if(typeof url==='string' && /^https:\/\//i.test(url) && !one(`.${side}-video`,card).hasAttribute('src'))attach(card,side,url);
+    }
+  }
+  render();
+}
+void loadPublishedFilms().catch(()=>{});
+function showScreen(screen,show){
+  all('.exit-screen,.screen-play,.screen-range',screen).forEach(el=>el.hidden=!show);
+  if(show)one('.exit-screen',screen).focus();
+  else one('.film-actions [data-full]',screen.closest('.film-card')).focus();
+}
+function closeScreen(){
+  if(!activeScreen)return;
+  if(document.fullscreenElement===activeScreen){document.exitFullscreen().catch(()=>{});return;}
+  activeScreen.classList.remove('expanded-screen');showScreen(activeScreen,false);activeScreen=null;
+}
+document.addEventListener('fullscreenchange',()=>{
+  if(activeScreen&&!document.fullscreenElement&&!activeScreen.classList.contains('expanded-screen')){
+    showScreen(activeScreen,false);activeScreen=null;
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeScreen?.classList.contains('expanded-screen'))closeScreen();});
+cards.forEach(card=>{
+  const screen=one('.screen',card), status=one('.film-status',card);
+  const ranges=all('input[type=range]',card);
+  ranges.forEach(range=>range.addEventListener('input',()=>{
+    ranges.forEach(r=>r.value=range.value);
+    screen.style.setProperty('--split',range.value+'%');
+  }));
+  all('[data-clip]',card).forEach(input=>input.addEventListener('change',()=>{
+    const file=input.files[0];if(!file)return;
+    attach(card,input.dataset.clip,URL.createObjectURL(file));
+    status.textContent='Clip loaded for this visit only.';
+  }));
+  function update(){all('[data-play]',card).forEach(b=>b.textContent=videos(card).some(v=>!v.paused)?'Pause Video':'Play Video');}
+  all('video',card).forEach(video=>{
+    ['play','pause','ended'].forEach(event=>video.addEventListener(event,update));
+    video.addEventListener('error',()=>{status.textContent='This clip could not be played. Try an MP4 supported by your browser.';});
+  });
+  all('[data-play]',card).forEach(button=>button.addEventListener('click',async()=>{
+    const clips=videos(card);
+    if(!clips.length){one('.film-upload',card).open=true;status.textContent='Load a before or after clip to play this project.';return;}
+    if(clips.some(v=>!v.paused)){clips.forEach(v=>v.pause());return;}
+    cards.filter(other=>other!==card&&!other.hidden).forEach(other=>videos(other).forEach(v=>v.pause()));
+    const time=clips.some(v=>v.ended)?0:clips[0].currentTime;
+    clips.forEach(v=>v.currentTime=Number.isFinite(v.duration)?Math.min(time,v.duration):time);
+    try{await Promise.all(clips.map(v=>v.play()));}
+    catch{clips.forEach(v=>v.pause());status.textContent='Playback could not start. Check the clips and try again.';}
+  }));
+  all('[data-full]',card).forEach(button=>button.addEventListener('click',async()=>{
+    if(activeScreen===screen){closeScreen();return;}
+    activeScreen=screen;
+    try{if(!screen.requestFullscreen)throw 0;await screen.requestFullscreen();}
+    catch{screen.classList.add('expanded-screen');}
+    showScreen(screen,true);
+  }));
+});
+</script>
